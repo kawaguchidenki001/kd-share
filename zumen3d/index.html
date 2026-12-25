@@ -72,7 +72,7 @@ body{margin:0}
 // パスワードの門。図面・絵・3Dは1つずつ AES-256-GCM で暗号にしてあり、ほどくかぎは、合ったパスワードからしか作れない。
 // パスワードもほどいた中身も、この端末の中だけで扱い、どこへも送らない。
 {
-const L = {"s":"2p8zhJERomQ31Tm2mPtTnA==","n":1000000,"k":"/Myi1r6c2BQ8PZ5l6V7BBLLghIujVDOOZligrwiwSocnOHsj3j1FJMGr1WUPNA2Q/aJ9QJIzmXoJFam9","a":"ba7537b1fd9374db"}; // s: 塩、n: くり返しの回数、k: 包んだかぎ、a: 本体のファイル
+const L = {"s":"2p8zhJERomQ31Tm2mPtTnA==","n":1000000,"k":"/Myi1r6c2BQ8PZ5l6V7BBLLghIujVDOOZligrwiwSocnOHsj3j1FJMGr1WUPNA2Q/aJ9QJIzmXoJFam9","a":"66adf0d683c8e427"}; // s: 塩、n: くり返しの回数、k: 包んだかぎ、a: 本体のファイル
 const $ = id => document.getElementById(id), te = new TextEncoder(), td = new TextDecoder();
 const un = s => Uint8Array.from(atob(s), c => c.charCodeAt(0));
 // 全角と半角、大文字と小文字、空白とハイフンのちがいは気にしない(lock.mjs と同じ物)
