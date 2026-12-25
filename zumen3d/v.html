@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ja" data-shell>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'self' 'unsafe-inline';style-src 'unsafe-inline';img-src blob: data:;font-src data:;base-uri 'none';form-action 'none'">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>図面と3D</title>
+<style>body{margin:0;display:grid;place-items:center;height:100vh;font:16px/1.6 "Hiragino Sans","Yu Gothic UI",Meiryo,sans-serif;color:#3a3d41;background:#e9eef2}</style>
+</head>
+<body><p id="m">読みこんでいます…</p>
+<script>
+// 3Dと360度の入れ物。門のページ(index.html)から開くと、中身をほどいて、このページに書きこむ
+(async () => {
+  let E = null;
+  try { E = parent !== self && parent.E; } catch {}
+  if (!E) { location.replace('./'); return; }
+  let h;
+  try { h = await E.text(name); } catch { document.getElementById('m').textContent = '読みこめませんでした。ほかの画面を見てから、もう一度開いてください。'; return; }
+  const at = location.hash; // 見る所。Safari の系統では open() で消えるので、もどす
+  document.open();
+  if (location.hash !== at) history.replaceState(null, '', at);
+  document.write(h);
+  document.close();
+})();
+</script>
+</body>
+</html>
